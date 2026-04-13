@@ -1,0 +1,8 @@
+[Unit]
+Description=ctx orphan task reaper
+After=ctx-daemon.service
+ConditionPathExists=%h/.ctx-data/daemon_auth.json
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/env python3 __REPO_ROOT__/scripts/ctx_orphan_reaper.py --grace-minutes 30 --report-dir %h/.ctx-data/logs --quiet
